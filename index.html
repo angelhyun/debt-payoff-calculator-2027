@@ -518,6 +518,76 @@ input[type="range"]:focus-visible { outline: 3px solid rgba(16, 185, 129, .3); o
 }
 .disclaimer strong { color: var(--ink-2); }
 
+/* ---------- Result CTA (result-linked conversion) ---------- */
+.result-cta {
+  position: relative; overflow: hidden; margin-top: 22px; padding: 22px 24px 20px;
+  border-radius: var(--radius-lg); border: 1px solid var(--emerald-line);
+  background: linear-gradient(160deg, #ecfdf5 0%, #ffffff 58%, #f0fdfa 100%);
+  box-shadow: var(--shadow-md);
+}
+.result-cta::before {
+  content: ""; position: absolute; right: -70px; top: -90px; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, .16) 0%, rgba(16, 185, 129, 0) 70%); pointer-events: none;
+}
+.result-cta > * { position: relative; }
+.result-cta-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--emerald-dark); }
+.result-cta-kicker::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: var(--emerald-bright); }
+.result-cta-title { margin: 8px 0 0; font-size: clamp(18px, 2.3vw, 22px); line-height: 1.3; font-weight: 800; letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+.result-cta-copy { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+.result-cta-copy strong { color: var(--ink-2); font-weight: 800; font-variant-numeric: tabular-nums; }
+.result-cta-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-top: 16px; }
+.result-cta-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 320px; min-height: 48px; padding: 12px 18px;
+  border-radius: 13px; background: linear-gradient(135deg, #10b981, #059669); color: #fff; text-decoration: none;
+  font-size: 14px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; text-align: center;
+  box-shadow: 0 12px 24px -14px rgba(5, 150, 105, .8); transition: transform .15s ease, filter .15s ease;
+}
+.result-cta-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.result-cta-btn svg { flex: none; }
+.result-cta-btn:focus-visible, .result-cta-share:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 2px; }
+.result-cta-share {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: 0 1 auto; min-height: 48px; padding: 12px 16px;
+  border-radius: 13px; background: #fff; border: 1px solid var(--line-strong); color: var(--ink-2);
+  font-size: 13.5px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, background .15s ease;
+}
+.result-cta-share:hover { border-color: var(--emerald-bright); background: var(--emerald-soft); }
+.result-cta-foot { margin: 11px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted-2); }
+.result-cta-alt { display: inline-flex; align-items: center; min-height: 30px; padding: 4px 6px; margin: -4px -6px; color: var(--emerald-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.result-cta-alt:hover { color: var(--emerald); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 22px; z-index: 90; max-width: calc(100vw - 32px);
+  transform: translate(-50%, 14px); padding: 11px 16px; border-radius: 999px;
+  background: #0f172a; color: #fff; font-size: 13px; font-weight: 700; text-align: center;
+  box-shadow: 0 14px 34px -12px rgba(15, 23, 42, .55); opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Related blog cards ---------- */
+.related-section { padding-top: 8px; padding-bottom: 46px; }
+.related-head { max-width: 700px; margin: 0 auto 16px; text-align: center; }
+.related-title { margin: 8px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
+.related-sub { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
+.related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.related-card {
+  display: flex; align-items: center; gap: 14px; padding: 18px 20px; text-decoration: none;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.related-card:hover { border-color: var(--emerald-bright); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.related-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--emerald-soft); border: 1px solid var(--emerald-line); color: var(--emerald-dark); font-weight: 800; font-size: 15px; }
+.related-card-name { display: block; font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.related-card-desc { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.related-card-arrow { margin-left: auto; flex: none; color: var(--emerald-dark); }
+@media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .result-cta { padding: 20px 18px 18px; }
+  .result-cta-actions { flex-direction: column; }
+  .result-cta-btn, .result-cta-share { width: 100%; flex: 1 1 auto; }
+}
+
 /* ---------- CTA ---------- */
 .cta-section { padding-top: 18px; padding-bottom: 54px; }
 .cta-card {
@@ -872,6 +942,23 @@ input[type="range"]:focus-visible { outline: 3px solid rgba(16, 185, 129, .3); o
         </div>
         <div class="compare-table" id="compare-table" role="table" aria-label="Side-by-side strategy comparison" data-i18n-aria="compare.aria"></div>
       </div>
+
+      <aside class="result-cta" id="result-cta" aria-labelledby="result-cta-title">
+        <span class="result-cta-kicker" data-i18n="rc.kicker">RESULT · NEXT STEP</span>
+        <h3 class="result-cta-title" id="result-cta-title" data-i18n="rc.title">Turn this result into a monthly tracker</h3>
+        <p class="result-cta-copy" id="result-cta-copy"></p>
+        <div class="result-cta-actions">
+          <a class="result-cta-btn" id="rc-primary" href="https://ranghey.gumroad.com/l/2027-debt-payoff-net-worth-tracker" target="_blank" rel="noopener noreferrer">
+            <span id="rc-primary-label">Save your debt-free date &amp; interest saved (Snowball vs Avalanche)</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <button type="button" class="result-cta-share" id="result-share-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            <span data-i18n="rc.share">Share result</span>
+          </button>
+        </div>
+        <p class="result-cta-foot"><span id="rc-foot"></span> · <a class="result-cta-alt" id="rc-secondary" href="https://ctee.kr/item/store/131253" target="_blank" rel="noopener noreferrer"><span id="rc-secondary-label">Korean edition on Ctee — ₩12,900</span></a></p>
+      </aside>
     </div>
   </section>
 
@@ -1055,6 +1142,29 @@ input[type="range"]:focus-visible { outline: 3px solid rgba(16, 185, 129, .3); o
     </div>
   </section>
 
+  <!-- ================= RELATED BLOGS ================= -->
+  <section class="section related-section" id="related" aria-labelledby="related-title">
+    <div class="container">
+      <div class="related-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="related.eyebrow">MORE FROM THE BLOG</span></span>
+        <h2 class="related-title" id="related-title" data-i18n="related.title">More reading on debt, money and investing</h2>
+        <p class="related-sub" data-i18n="related.sub">Long-form guides in Korean from the same publisher.</p>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="https://angelhyun.tistory.com/" target="_blank" rel="noopener noreferrer">
+          <span class="related-icon" aria-hidden="true">S</span>
+          <span><span class="related-card-name" data-i18n="related.card1.name">Sam’s Data</span><span class="related-card-desc" data-i18n="related.card1.desc">Korean money guides — take-home pay, year-end tax, fixed costs and side income</span></span>
+          <svg class="related-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="related-card" href="https://ecostock-kr.tistory.com/" target="_blank" rel="noopener noreferrer">
+          <span class="related-icon" aria-hidden="true">E</span>
+          <span><span class="related-card-name" data-i18n="related.card2.name">EcoStock</span><span class="related-card-desc" data-i18n="related.card2.desc">Korean dividend stock &amp; ETF notes for building passive income</span></span>
+          <svg class="related-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -1063,6 +1173,8 @@ input[type="range"]:focus-visible { outline: 3px solid rgba(16, 185, 129, .3); o
     <span data-i18n="footer.note">Free · No sign-up · All calculations run in your browser and nothing you enter is sent anywhere. Not financial advice.</span>
   </div>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script id="calc-core">
 /* ==========================================================================
@@ -1960,11 +2072,36 @@ if (typeof module !== "undefined" && module.exports) {
       "cta.li4": "Excel 2016+ & Google Sheets · no macros, no subscription",
       "cta.primaryBtn": "Get the 2027 Tracker — $12 on Gumroad",
       "cta.secondaryBtn": "Korean edition on Ctee",
-      "cta.foot": "Gumroad $12 · instant download · Excel 2016+ / Google Sheets · 1 ZIP with the workbook + 8-page playbook",
+      "cta.foot": "Gumroad $12 · Korean edition on Ctee ₩12,900 · instant download · Excel 2016+ / Google Sheets · 1 ZIP with the workbook + 8-page playbook",
       "cta.storeLink": "See all products in the samsdata store",
       "cta.copyStandard": "In this simulator, {name} makes you debt-free in <strong>{months} ({date})</strong> and saves <strong>{saved}</strong> in interest — and your net worth reaches <strong>{nw5}</strong> in 5 years. The 2027 Debt Payoff & Net Worth Tracker turns this one-time projection into a monthly system: up to 15 debts, a live Snowball vs Avalanche simulator, a 12-month net worth dashboard, a payment log and an 8-page playbook.",
       "cta.copyZero": "You're already debt-free — keep it that way. The 2027 Debt Payoff & Net Worth Tracker helps you record assets and debt every month, watch your net worth line climb, and plan your next savings milestone with a 12-month dashboard, payment log and 8-page playbook.",
       "cta.copyNotCleared": "At this budget your debt isn't cleared within 30 years. The 2027 Debt Payoff & Net Worth Tracker lets you add extra payments to up to 15 debts, compare Snowball vs Avalanche month by month (120 months), and track your net worth on a 12-month dashboard.",
+
+      "rc.kicker": "RESULT · NEXT STEP",
+      "rc.title": "Turn this result into a monthly tracker",
+      "rc.copyStandard": "On your numbers, {name} clears your debt in <strong>{months} ({date})</strong>, saves <strong>{saved}</strong> in interest and builds <strong>{nw5}</strong> of net worth in 5 years. The 2027 Debt Payoff & Net Worth Tracker keeps that plan on track every month.",
+      "rc.copyZero": "You're already debt-free. Track net worth, savings goals and milestones every month with the 2027 Debt Payoff & Net Worth Tracker.",
+      "rc.copyNotCleared": "At this budget your debt isn't cleared within 30 years. Add extra payments in the 2027 Debt Payoff & Net Worth Tracker and compare Snowball vs Avalanche across 120 months.",
+      "rc.primaryBtn": "Save your debt-free date & interest saved (Snowball vs Avalanche)",
+      "rc.secondaryBtn": "Korean edition on Ctee — ₩12,900",
+      "rc.share": "Share result",
+      "rc.foot": "Gumroad $12 · Ctee ₩12,900 · instant download · Excel 2016+ / Google Sheets · workbook + 8-page playbook",
+      "share.summaryTitle": "2027 Debt Payoff & Net Worth Simulator result",
+      "share.debtFree": "· Debt-free date ({name}): {date} ({months})",
+      "share.interestSaved": "· Interest saved: {saved}",
+      "share.netWorth5": "· Net worth in 5 years ({name}): {nw5}",
+      "share.zeroDebt": "· You're already debt-free.",
+      "share.notCleared": "· Debt is not cleared within 30 years at this budget.",
+      "toast.copied": "Result summary copied to clipboard",
+      "toast.failed": "Copy failed — please copy the URL from your address bar",
+      "related.eyebrow": "MORE FROM THE BLOG",
+      "related.title": "More reading on debt, money and investing",
+      "related.sub": "Long-form guides in Korean from the same publisher.",
+      "related.card1.name": "Sam’s Data",
+      "related.card1.desc": "Korean money guides — take-home pay, year-end tax, fixed costs and side income",
+      "related.card2.name": "EcoStock",
+      "related.card2.desc": "Korean dividend stock & ETF notes for building passive income",
 
       "footer.brand": "Debt Freedom 2027",
       "footer.note": "Free · No sign-up · All calculations run in your browser and nothing you enter is sent anywhere. Not financial advice."
@@ -2204,11 +2341,36 @@ if (typeof module !== "undefined" && module.exports) {
       "cta.li4": "엑셀 2016+ · Google Sheets · 매크로 없음, 구독 없음",
       "cta.primaryBtn": "크티에서 2027 트래커 보기",
       "cta.secondaryBtn": "Global edition on Gumroad · $12",
-      "cta.foot": "크티 얼리버드 12,900원 (정가 15,900원) · 즉시 다운로드 · 엑셀 2016+ / Google Sheets · 워크북 + 8페이지 플레이북",
+      "cta.foot": "크티 12,900원 · Gumroad $12 · 즉시 다운로드 · 엑셀 2016+ / Google Sheets · 워크북 + 8페이지 플레이북",
       "cta.storeLink": "샘즈데이터 스토어 전체 보기",
       "cta.copyStandard": "이 시뮬레이터에서는 {name} 전략으로 <strong>{months} 만에 무부채({date})</strong>가 되고, <strong>{saved}</strong>의 이자를 아끼며, 5년 후 순자산은 <strong>{nw5}</strong>에 이릅니다. 2027 부채 상환 & 순자산 트래커는 이 한 번의 계산을 매달 기록하는 시스템으로 바꿔 줍니다 — 부채 15개, 소액·고금리 우선 시뮬레이터, 12개월 순자산 대시보드, 납입 기록, 8페이지 플레이북.",
       "cta.copyZero": "이미 무부채 상태예요 — 이 상태를 지켜 가세요. 2027 부채 상환 & 순자산 트래커는 12개월 순자산 대시보드, 납입 기록, 8페이지 플레이북으로 자산·부채를 매달 기록하고 다음 저축 목표까지 계획할 수 있게 해 줍니다.",
       "cta.copyNotCleared": "현재 예산으로는 30년 안에 부채가 다 갚히지 않습니다. 2027 부채 상환 & 순자산 트래커에서 최대 15개 부채에 추가 상환금을 넣어 소액·고금리 우선 전략을 120개월 동안 비교해 보고, 12개월 순자산 대시보드로 기록해 보세요.",
+
+      "rc.kicker": "결과 · NEXT STEP",
+      "rc.title": "이 결과를 2027 부채 상환 & 순자산 트래커로 매달 기록하세요",
+      "rc.copyStandard": "{name} 기준 <strong>{months} 만에 무부채({date})</strong> · 이자 <strong>{saved}</strong> 절약 · 5년 후 순자산 <strong>{nw5}</strong>. 이 숫자를 매달 기록·관리하는 엑셀 트래커(부채 최대 15개 · 12개월 대시보드 · 8페이지 플레이북)로 이어 가세요.",
+      "rc.copyZero": "이미 무부채 상태예요. 2027 부채 상환 & 순자산 트래커로 순자산·저축 목표·마일스톤을 매달 기록하세요.",
+      "rc.copyNotCleared": "현재 예산으로는 30년 안에 부채가 다 갚히지 않습니다. 2027 부채 상환 & 순자산 트래커에서 추가 상환금을 넣어 소액·고금리 우선 전략을 120개월 동안 비교해 보세요.",
+      "rc.primaryBtn": "내 무부채 날짜·이자 절감액 그대로 정리하기 (소액 우선 vs 고금리 우선 비교)",
+      "rc.secondaryBtn": "Global edition on Gumroad — $12",
+      "rc.share": "결과 공유하기",
+      "rc.foot": "크티 12,900원 · Gumroad $12 · 즉시 다운로드 · 엑셀 2016+ / Google Sheets · 워크북 + 8페이지 플레이북",
+      "share.summaryTitle": "2027 부채 상환·순자산 시뮬레이터 결과",
+      "share.debtFree": "· 무부채 날짜({name}): {date} ({months})",
+      "share.interestSaved": "· 절약 이자: {saved}",
+      "share.netWorth5": "· 5년 후 순자산({name}): {nw5}",
+      "share.zeroDebt": "· 이미 무부채 상태입니다.",
+      "share.notCleared": "· 현재 예산으로는 30년 안에 부채가 다 갚히지 않습니다.",
+      "toast.copied": "결과 요약이 복사되었습니다",
+      "toast.failed": "복사에 실패했습니다. 주소창의 URL을 복사해 주세요",
+      "related.eyebrow": "MORE FROM THE BLOG",
+      "related.title": "이 계산기와 함께 보면 좋은 글",
+      "related.sub": "부채·저축·배당 이야기를 블로그에서 더 자세히 다룹니다.",
+      "related.card1.name": "Sam’s Data",
+      "related.card1.desc": "연말정산·월급·고정비·부업 세금을 정리한 실전 재테크 블로그",
+      "related.card2.name": "에코스탁",
+      "related.card2.desc": "배당주·ETF·패시브 인컴을 공부하는 투자 기록 블로그",
 
       "footer.brand": "부채 탈출 2027",
       "footer.note": "무료 · 가입 없음 · 모든 계산은 브라우저에서만 실행되며 입력한 내용은 어디로도 전송되지 않습니다. 금융 자문이 아닙니다."
@@ -2374,6 +2536,11 @@ if (typeof module !== "undefined" && module.exports) {
       els["cta-store-link"].href = links.cteeStore || links.ctee || "#";
       els["cta-store-link"].textContent = t("cta.storeLink");
     }
+    if (els["rc-primary"]) els["rc-primary"].href = isKo ? links.ctee : links.gumroad;
+    if (els["rc-secondary"]) els["rc-secondary"].href = isKo ? links.gumroad : links.ctee;
+    if (els["rc-primary-label"]) els["rc-primary-label"].textContent = t("rc.primaryBtn");
+    if (els["rc-secondary-label"]) els["rc-secondary-label"].textContent = t("rc.secondaryBtn");
+    if (els["rc-foot"]) els["rc-foot"].textContent = t("rc.foot");
   }
 
   function applyStaticLanguage() {
@@ -3319,6 +3486,102 @@ if (typeof module !== "undefined" && module.exports) {
   }
 
   /* ======================================================================
+     Result-linked CTA + share
+     ====================================================================== */
+  function renderResultCta(result) {
+    const el = els["result-cta-copy"];
+    if (!el) return;
+    const cmp = result.comparison;
+    if (result.zeroDebt) {
+      el.innerHTML = t("rc.copyZero");
+    } else if (cmp.bothCleared) {
+      const winner = cmp.winner === "snowball" ? "snowball" : "avalanche";
+      const sim = result[winner];
+      el.innerHTML = t("rc.copyStandard", {
+        name: esc(t(winner === "snowball" ? "name.snowball" : "name.avalanche")),
+        months: esc(monthsText(sim.months)),
+        date: esc(dateLabel(sim.months)),
+        saved: esc(money(Math.abs(cmp.interestSaved))),
+        nw5: esc(money(result.fiveYear[winner].netWorth))
+      });
+    } else {
+      el.innerHTML = t("rc.copyNotCleared");
+    }
+  }
+
+  function showToast(message) {
+    const el = els["toast"];
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("is-show");
+    if (showToast._timer) window.clearTimeout(showToast._timer);
+    showToast._timer = window.setTimeout(function () { el.classList.remove("is-show"); }, 2600);
+  }
+
+  function buildShareSummary() {
+    const result = current.result;
+    if (!result) return "";
+    const lines = [t("share.summaryTitle")];
+    const cmp = result.comparison;
+    if (result.zeroDebt) {
+      lines.push(t("share.zeroDebt"));
+    } else if (cmp.bothCleared) {
+      const winner = cmp.winner === "snowball" ? "snowball" : "avalanche";
+      const sim = result[winner];
+      const name = t(winner === "snowball" ? "name.snowball" : "name.avalanche");
+      lines.push(t("share.debtFree", { name: name, date: dateLabel(sim.months), months: monthsText(sim.months) }));
+      lines.push(t("share.interestSaved", { saved: money(Math.abs(cmp.interestSaved)) }));
+      lines.push(t("share.netWorth5", { name: name, nw5: money(result.fiveYear[winner].netWorth) }));
+    } else {
+      lines.push(t("share.notCleared"));
+    }
+    return lines.join("\n");
+  }
+
+  function copyTextFallback(text) {
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "-1000px";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(area);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function shareResults() {
+    const summary = buildShareSummary();
+    const shareUrl = window.location.href;
+    const shareText = summary + "\n\n" + shareUrl;
+    const fallbackCopy = function () {
+      const done = function () { showToast(t("toast.copied")); };
+      const fail = function () {
+        const ok = copyTextFallback(shareText);
+        showToast(ok ? t("toast.copied") : t("toast.failed"));
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(shareText).then(done).catch(fail);
+      } else {
+        fail();
+      }
+    };
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: summary, url: shareUrl })
+        .catch(function (err) { if (!err || err.name !== "AbortError") fallbackCopy(); });
+      return;
+    }
+    fallbackCopy();
+  }
+
+  /* ======================================================================
      Update orchestration
      ====================================================================== */
   function updateAll() {
@@ -3338,6 +3601,7 @@ if (typeof module !== "undefined" && module.exports) {
     renderCharts(result);
     renderSchedule(result);
     renderCta(result);
+    renderResultCta(result);
   }
 
   /* ======================================================================
@@ -3543,6 +3807,8 @@ if (typeof module !== "undefined" && module.exports) {
       form.addEventListener("submit", function (event) { event.preventDefault(); });
     }
 
+    if (els["result-share-btn"]) els["result-share-btn"].addEventListener("click", shareResults);
+
     let resizeTimer = null;
     window.addEventListener("resize", function () {
       if (resizeTimer) window.clearTimeout(resizeTimer);
@@ -3579,7 +3845,8 @@ if (typeof module !== "undefined" && module.exports) {
       "schedule-strategy", "sched-summary", "schedule-empty", "schedule-body",
       "payoff-ladder", "schedule-table-wrap", "schedule-table-foot",
       "cta-copy", "cta-primary", "cta-primary-label", "cta-secondary", "cta-secondary-label",
-      "cta-foot", "cta-store-link"
+      "cta-foot", "cta-store-link",
+      "result-cta-copy", "rc-primary", "rc-primary-label", "rc-secondary", "rc-secondary-label", "rc-foot", "result-share-btn", "toast"
     ];
     ids.forEach(function (id) { els[id] = $(id); });
     els.strategyButtons = Array.prototype.slice.call(document.querySelectorAll("#schedule-strategy [data-strategy]"));
